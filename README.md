@@ -28,3 +28,13 @@ flutter run
 ## iPhonella
 
 Avaa Macillä tiedosto `ios/Runner.xcworkspace` Xcodella, valitse iPhone ja aja sovellus. App Store -julkaisu vaatii Apple Developer -tilin.
+
+## Verkkoversio
+
+Voit testata sovellusta selaimessa ilman Macia tai Xcodea:
+
+```sh
+flutter run -d chrome
+```
+
+GitHub Pages -julkaisu tehdään automaattisesti, kun muutokset mergätään `main`-haaraan.
