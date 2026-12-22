@@ -8,11 +8,19 @@ Materiaalitarve (kg) = pinta-ala (m²) × paksuus (mm) × ominaispaino (g/cm³)
 
 Esimerkki: 100 m² × 12 mm × 1,2 g/cm³ = 1440 kg.
 
+## Valittavat materiaalit
+
+- Boliscreed 400 — 1,2 g/cm³
+- Boliscreed ULW — 0,7 g/cm³
+- Bolideck 1500 — 1,2 g/cm³
+
+Valittaessa ominaispaino täytetään automaattisesti. Voit myös muuttaa sitä manuaalisesti.
+
 ## Käyttö
 
-1. Syötä pinta-ala neliömetreinä.
-2. Syötä kerroksen paksuus millimetreinä.
-3. Syötä materiaalin ominaispaino g/cm³, esimerkiksi 1,2.
+1. Valitse materiaali valikosta.
+2. Syötä pinta-ala neliömetreinä.
+3. Syötä kerroksen paksuus millimetreinä.
 4. Paina **Laske**.
 
 Sovellus hyväksyy sekä desimaalipilkun että -pisteen.

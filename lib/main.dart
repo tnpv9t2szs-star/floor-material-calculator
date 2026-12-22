@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'material_calculator.dart';
+import 'materials.dart';
 
 void main() {
   runApp(const MainApp());
@@ -28,19 +29,34 @@ class CalculatorPage extends StatefulWidget {
 
 class _CalculatorPageState extends State<CalculatorPage> {
   final _formKey = GlobalKey<FormState>();
-  final _materialController = TextEditingController();
   final _areaController = TextEditingController();
   final _thicknessController = TextEditingController();
   final _densityController = TextEditingController();
+  String? _selectedMaterial;
   double? _resultKg;
 
   @override
   void dispose() {
-    _materialController.dispose();
     _areaController.dispose();
     _thicknessController.dispose();
     _densityController.dispose();
     super.dispose();
+  }
+
+  void _onMaterialChanged(String? value) {
+    if (value == null) {
+      return;
+    }
+    final material = floorMaterials.firstWhere(
+      (material) => material.name == value,
+    );
+    setState(() {
+      _selectedMaterial = value;
+      _densityController.text = material.specificWeightGramsPerCubicCentimeter
+          .toString()
+          .replaceAll('.', ',');
+      _resultKg = null;
+    });
   }
 
   void _calculate() {
@@ -82,15 +98,28 @@ class _CalculatorPageState extends State<CalculatorPage> {
                     'Pinta-ala (m²) × paksuus (mm) × ominaispaino (g/cm³)',
                   ),
                   const SizedBox(height: 24),
-                  TextFormField(
-                    controller: _materialController,
+                  DropdownButtonFormField<String>(
+                    key: const Key('material-dropdown'),
+                    initialValue: _selectedMaterial,
+                    isExpanded: true,
                     decoration: const InputDecoration(
-                      labelText: 'Materiaali (valinnainen)',
+                      labelText: 'Materiaali',
                       border: OutlineInputBorder(),
                     ),
+                    hint: const Text('Valitse materiaali'),
+                    items: floorMaterials
+                        .map(
+                          (material) => DropdownMenuItem<String>(
+                            value: material.name,
+                            child: Text(material.name),
+                          ),
+                        )
+                        .toList(),
+                    onChanged: _onMaterialChanged,
                   ),
                   const SizedBox(height: 16),
                   TextFormField(
+                    key: const Key('area-field'),
                     controller: _areaController,
                     decoration: const InputDecoration(
                       labelText: 'Pinta-ala (m²)',
@@ -103,6 +132,7 @@ class _CalculatorPageState extends State<CalculatorPage> {
                   ),
                   const SizedBox(height: 16),
                   TextFormField(
+                    key: const Key('thickness-field'),
                     controller: _thicknessController,
                     decoration: const InputDecoration(
                       labelText: 'Paksuus (mm)',
@@ -115,6 +145,7 @@ class _CalculatorPageState extends State<CalculatorPage> {
                   ),
                   const SizedBox(height: 16),
                   TextFormField(
+                    key: const Key('density-field'),
                     controller: _densityController,
                     decoration: const InputDecoration(
                       labelText: 'Ominaispaino (g/cm³)',
@@ -137,9 +168,9 @@ class _CalculatorPageState extends State<CalculatorPage> {
                         padding: const EdgeInsets.all(24),
                         child: Column(
                           children: [
-                            if (_materialController.text.trim().isNotEmpty)
+                            if (_selectedMaterial != null)
                               Text(
-                                _materialController.text.trim(),
+                                _selectedMaterial!,
                                 style: Theme.of(context).textTheme.titleLarge,
                               ),
                             const SizedBox(height: 8),
