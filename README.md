@@ -4,15 +4,15 @@ Flutter-sovellus lattiapinnoitteen materiaalimenekin laskemiseen iPhonelle ja An
 
 ## Laskentakaava
 
-Materiaalitarve (kg) = pinta-ala (m²) × paksuus (mm) ÷ 1000 × ominaispaino (kg/m³)
+Materiaalitarve (kg) = pinta-ala (m²) × paksuus (mm) × ominaispaino (g/cm³)
 
-Esimerkki: 20 m² × 5 mm × 1200 kg/m³ = 120 kg.
+Esimerkki: 100 m² × 12 mm × 1,2 g/cm³ = 1440 kg.
 
 ## Käyttö
 
 1. Syötä pinta-ala neliömetreinä.
 2. Syötä kerroksen paksuus millimetreinä.
-3. Syötä materiaalin ominaispaino kg/m³.
+3. Syötä materiaalin ominaispaino g/cm³, esimerkiksi 1,2.
 4. Paina **Laske**.
 
 Sovellus hyväksyy sekä desimaalipilkun että -pisteen.
