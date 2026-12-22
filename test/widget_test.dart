@@ -38,7 +38,12 @@ void main() {
       'Bolideck 1500': '1,2',
     };
     for (final entry in expectedWeights.entries) {
-      await tester.tap(find.byKey(const Key('material-dropdown')));
+      await tester.tap(
+        find.descendant(
+          of: find.byKey(const Key('material-dropdown')),
+          matching: find.byType(TextField),
+        ),
+      );
       await tester.pumpAndSettle();
       await tester.tap(find.text(entry.key).last);
       await tester.pumpAndSettle();
@@ -53,7 +58,12 @@ void main() {
   testWidgets('laskee valitun materiaalin ominaispainolla', (tester) async {
     await tester.pumpWidget(const MainApp());
 
-    await tester.tap(find.byKey(const Key('material-dropdown')));
+    await tester.tap(
+      find.descendant(
+        of: find.byKey(const Key('material-dropdown')),
+        matching: find.byType(TextField),
+      ),
+    );
     await tester.pumpAndSettle();
     await tester.tap(find.text('Boliscreed ULW').last);
     await tester.pumpAndSettle();

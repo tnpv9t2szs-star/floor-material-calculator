@@ -98,24 +98,22 @@ class _CalculatorPageState extends State<CalculatorPage> {
                     'Pinta-ala (m²) × paksuus (mm) × ominaispaino (g/cm³)',
                   ),
                   const SizedBox(height: 24),
-                  DropdownButtonFormField<String>(
+                  DropdownMenu<String>(
                     key: const Key('material-dropdown'),
-                    initialValue: _selectedMaterial,
-                    isExpanded: true,
-                    decoration: const InputDecoration(
-                      labelText: 'Materiaali',
-                      border: OutlineInputBorder(),
-                    ),
-                    hint: const Text('Valitse materiaali'),
-                    items: floorMaterials
+                    initialSelection: _selectedMaterial,
+                    onSelected: _onMaterialChanged,
+                    label: const Text('Materiaali'),
+                    hintText: 'Valitse materiaali',
+                    selectOnly: true,
+                    expandedInsets: EdgeInsets.zero,
+                    dropdownMenuEntries: floorMaterials
                         .map(
-                          (material) => DropdownMenuItem<String>(
+                          (material) => DropdownMenuEntry<String>(
                             value: material.name,
-                            child: Text(material.name),
+                            label: material.name,
                           ),
                         )
                         .toList(),
-                    onChanged: _onMaterialChanged,
                   ),
                   const SizedBox(height: 16),
                   TextFormField(
