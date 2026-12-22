@@ -50,7 +50,7 @@ class _CalculatorPageState extends State<CalculatorPage> {
     final result = calculateMaterialRequirementKg(
       areaSquareMeters: parseDecimal(_areaController.text),
       thicknessMillimeters: parseDecimal(_thicknessController.text),
-      specificWeightKilogramsPerCubicMeter: parseDecimal(
+      specificWeightGramsPerCubicCentimeter: parseDecimal(
         _densityController.text,
       ),
     );
@@ -78,7 +78,9 @@ class _CalculatorPageState extends State<CalculatorPage> {
                     style: Theme.of(context).textTheme.headlineSmall,
                   ),
                   const SizedBox(height: 8),
-                  const Text('Pinta-ala × paksuus (m) × ominaispaino'),
+                  const Text(
+                    'Pinta-ala (m²) × paksuus (mm) × ominaispaino (g/cm³)',
+                  ),
                   const SizedBox(height: 24),
                   TextFormField(
                     controller: _materialController,
@@ -115,7 +117,7 @@ class _CalculatorPageState extends State<CalculatorPage> {
                   TextFormField(
                     controller: _densityController,
                     decoration: const InputDecoration(
-                      labelText: 'Ominaispaino (kg/m³)',
+                      labelText: 'Ominaispaino (g/cm³)',
                       border: OutlineInputBorder(),
                     ),
                     keyboardType: TextInputType.numberWithOptions(

@@ -7,17 +7,27 @@ void main() {
       final result = calculateMaterialRequirementKg(
         areaSquareMeters: 20,
         thicknessMillimeters: 5,
-        specificWeightKilogramsPerCubicMeter: 1200,
+        specificWeightGramsPerCubicCentimeter: 1.2,
       );
 
       expect(result, closeTo(120, 0.0001));
     });
 
-    test('muuntaa paksuuden millimetreistä metreiksi', () {
+    test('laskee 100 m², 12 mm ja 1,2 g/cm³ oikein', () {
+      final result = calculateMaterialRequirementKg(
+        areaSquareMeters: 100,
+        thicknessMillimeters: 12,
+        specificWeightGramsPerCubicCentimeter: 1.2,
+      );
+
+      expect(result, closeTo(1440, 0.0001));
+    });
+
+    test('laskee g/cm³-ominaispainolla', () {
       final result = calculateMaterialRequirementKg(
         areaSquareMeters: 10,
         thicknessMillimeters: 10,
-        specificWeightKilogramsPerCubicMeter: 800,
+        specificWeightGramsPerCubicCentimeter: 0.8,
       );
 
       expect(result, closeTo(80, 0.0001));
@@ -27,7 +37,7 @@ void main() {
       final result = calculateMaterialRequirementKg(
         areaSquareMeters: 12.5,
         thicknessMillimeters: 2.5,
-        specificWeightKilogramsPerCubicMeter: 1000,
+        specificWeightGramsPerCubicCentimeter: 1,
       );
 
       expect(result, closeTo(31.25, 0.0001));
@@ -38,7 +48,7 @@ void main() {
         () => calculateMaterialRequirementKg(
           areaSquareMeters: 0,
           thicknessMillimeters: 5,
-          specificWeightKilogramsPerCubicMeter: 1200,
+          specificWeightGramsPerCubicCentimeter: 1.2,
         ),
         throwsArgumentError,
       );
@@ -46,7 +56,7 @@ void main() {
         () => calculateMaterialRequirementKg(
           areaSquareMeters: 20,
           thicknessMillimeters: -5,
-          specificWeightKilogramsPerCubicMeter: 1200,
+          specificWeightGramsPerCubicCentimeter: 1.2,
         ),
         throwsArgumentError,
       );

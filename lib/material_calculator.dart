@@ -9,17 +9,17 @@ double parseDecimal(String value) {
 double calculateMaterialRequirementKg({
   required double areaSquareMeters,
   required double thicknessMillimeters,
-  required double specificWeightKilogramsPerCubicMeter,
+  required double specificWeightGramsPerCubicCentimeter,
 }) {
   _requirePositive(areaSquareMeters, 'areaSquareMeters');
   _requirePositive(thicknessMillimeters, 'thicknessMillimeters');
   _requirePositive(
-    specificWeightKilogramsPerCubicMeter,
-    'specificWeightKilogramsPerCubicMeter',
+    specificWeightGramsPerCubicCentimeter,
+    'specificWeightGramsPerCubicCentimeter',
   );
   return areaSquareMeters *
-      (thicknessMillimeters / 1000) *
-      specificWeightKilogramsPerCubicMeter;
+      thicknessMillimeters *
+      specificWeightGramsPerCubicCentimeter;
 }
 
 String formatKilograms(double value) {
